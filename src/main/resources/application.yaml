@@ -15,23 +15,36 @@
 #    org.springframework.ai:
 #      chat.client: DEBUG
 spring:
-  profiles:
-    active: openai, local
+#  profiles:
+#    active: openai, local
   application:
     name: spring-ai-homework-1
 
   ai:
-    ollama:
-      base-url: http://localhost:11434
-      chat:
-        options:
-          model: llama3.2
-
+#    ollama:
+#      base-url: http://localhost:11434
+#      chat:
+#        options:
+#          model: qwen3-coder:30b
     openai:
-      api-key: lrGR
+      api-key: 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
+#      api-key: ${OPENAI_API_KEY}
+      embedding:
+        options:
+          model: text-embedding-3-small
       chat:
         options:
           model: gpt-4o-mini
+          temperature: 0.5
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_db
+    username: akshityadav
+    password: root
+    driver-class-name: org.postgresql.Driver
 
 logging:
   level:

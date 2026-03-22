@@ -25,10 +25,10 @@ public class AiConfig {
 //        System.out.println("OPENAI KEY: " + apiKey);
 //    }
 
-    @Bean("ollamaClient")
-    public ChatClient ollamaClient(@Qualifier("ollamaChatModel") ChatModel model) {
-        return ChatClient.builder(model).build();
-    }
+//    @Bean("ollamaClient")
+//    public ChatClient ollamaClient(@Qualifier("ollamaChatModel") ChatModel model) {
+//        return ChatClient.builder(model).build();
+//    }
 
     @Bean("openAiClient")
     public ChatClient openAiClient(@Qualifier("openAiChatModel") ChatModel model) {

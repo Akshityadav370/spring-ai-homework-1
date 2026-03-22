@@ -17,4 +17,27 @@ class AiServiceTest {
         var joke = aiService.getJoke("English", "Java", "openAiClient");
         System.out.println(joke);
     }
+
+    @Test
+    public void testEmbedText() {
+        var embed = aiService.getEmbedding("First embedding text");
+        System.out.println(embed.length);
+        System.out.println(embed);
+        for (float e: embed) {
+            System.out.println(e+" ");
+        }
+    }
+
+    @Test
+    public void testStoreData() {
+        aiService.ingestDataToVectoreStore();
+    }
+
+    @Test
+    public void testSimilaritySearch() {
+        var res = aiService.similaritySearch("movies of different genre");
+        for (var doc: res) {
+            System.out.println(doc);
+        }
+    }
 }
