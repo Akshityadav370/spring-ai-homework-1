@@ -1,16 +1,38 @@
+#spring:
+##  profiles:
+##    active: openai
+#  application:
+#    name: spring-ai-homework-1
+#  ai:
+#    ollama:
+#      base-url: http://localhost:11434
+#      chat:
+#        options:
+#          model: qwen3:30b
+#
+#logging:
+#  level:
+#    org.springframework.ai:
+#      chat.client: DEBUG
 spring:
-#  profiles:
-#    active: openai
+  profiles:
+    active: openai, local
   application:
     name: spring-ai-homework-1
+
   ai:
     ollama:
       base-url: http://localhost:11434
       chat:
         options:
-          model: qwen3:30b
+          model: llama3.2
+
+    openai:
+      api-key: lrGR
+      chat:
+        options:
+          model: gpt-4o-mini
 
 logging:
   level:
-    org.springframework.ai:
-      chat.client: DEBUG
+    org.springframework.ai.chat.client: DEBUG
