@@ -15,8 +15,8 @@
 #    org.springframework.ai:
 #      chat.client: DEBUG
 spring:
-#  profiles:
-#    active: openai, local
+  profiles:
+    active: local
   application:
     name: spring-ai-homework-1
 
@@ -27,8 +27,7 @@ spring:
 #        options:
 #          model: qwen3-coder:30b
     openai:
-      api-key: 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
-#      api-key: ${OPENAI_API_KEY}
+      api-key: ${OPENAI_API_KEY}
       embedding:
         options:
           model: text-embedding-3-small
