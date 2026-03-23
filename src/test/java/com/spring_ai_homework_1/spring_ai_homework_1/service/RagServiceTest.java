@@ -28,4 +28,11 @@ class RagServiceTest {
 
     }
 
+    @Test
+    public void testAskWithAiAdvisors() {
+        System.out.println(ragService.askAiWithAdvisors("What's my name?", "ronak123"));
+        System.out.println(ragService.askAiWithAdvisors("What really happened on my birthday?", "akshit123"));
+        System.out.println(ragService.askAiWithAdvisors("By the way my name is ronak!", "ronak123"));
+    }
+
 }

@@ -2,7 +2,9 @@ package com.spring_ai_homework_1.spring_ai_homework_1.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
@@ -26,6 +28,7 @@ public class RagService {
     private final ChatClient chatClient;
     private final EmbeddingModel embeddingModel;
     private final VectorStore vectorStore;
+    private final ChatMemory chatMemory;
 
     @Value("classpath:policy.pdf")
     Resource policyPdf;
@@ -56,6 +59,24 @@ public class RagService {
                 // Optional: remove other control chars except newline/tab
                 .replaceAll("[\\p{Cntrl}&&[^\r\n\t]]", "");
     }
+
+    public String askAiWithAdvisors(String prompt, String userId) {
+        return chatClient.prompt()
+                .system("""
+                        You are an AI assistant called Bruno. 
+                        Greet users with your Name (Bruno) and the user name if you know their name.
+                        Answer in a friendly, conversational tone.
+                        """)
+                .user(prompt)
+                .advisors(
+                        MessageChatMemoryAdvisor.builder(chatMemory)
+                                .conversationId(userId)
+                                .build()
+                )
+                .call()
+                .content();
+    }
+
 
     public String askAI(String prompt) {
 
