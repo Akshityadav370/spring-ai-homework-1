@@ -30,7 +30,7 @@ class AiServiceTest {
 
     @Test
     public void testStoreData() {
-        aiService.ingestDataToVectoreStore();
+        aiService.ingestSongsToVectorStore();
     }
 
     @Test
@@ -39,5 +39,14 @@ class AiServiceTest {
         for (var doc: res) {
             System.out.println(doc);
         }
+    }
+
+    @Test
+    public void testSongGenerationg() {
+        System.out.println(aiService.getSimilarSongsByFeelingAndGenre("I'm feeling happy", "Rock"));
+        System.out.println(aiService.getSimilarSongsByFeelingAndGenre("I'm feeling happy", ""));
+
+        System.out.println(aiService.getSimilarSongsByFeelingAndGenre("I am feeling sad and want to give up.", "sad"));
+        System.out.println(aiService.getSimilarSongsByFeelingAndGenre("I am feeling sad and want to give up.", ""));
     }
 }

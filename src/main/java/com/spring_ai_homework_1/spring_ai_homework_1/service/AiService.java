@@ -26,22 +26,84 @@ public class AiService {
         return embeddingModel.embed(text);
     }
 
-    public void ingestDataToVectoreStore() {
-        List<Document> movies = List.of(
-                new Document("A thief who steals corporate secrets through the use of dream-sharing technology.",
-                        Map.of("title", "Inception", "genre", "Sci-Fi", "year", 2010)),
-                new Document("A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
-                        Map.of("title", "Interstellar", "genre", "Sci-Fi", "year", 2014)),
-                new Document("A poor yet passionate young man falls in love with a rich young woman, giving her a sense of freedom.",
-                        Map.of("title", "The Notebook", "genre", "Romance", "year", 2004))
+    public void ingestSongsToVectorStore() {
+
+        List<Document> songs = List.of(
+
+                new Document(
+                        "A song about hope and someone supporting you through dark times and emotional pain.",
+                        Map.of("title", "Fix You", "genre", "Rock", "artist", "Coldplay", "year", 2005)
+                ),
+
+                new Document(
+                        "An energetic anthem about not giving up and fighting through challenges.",
+                        Map.of("title", "Eye of the Tiger", "genre", "Rock", "artist", "Survivor", "year", 1982)
+                ),
+
+                new Document(
+                        "A joyful upbeat song celebrating happiness and positive vibes.",
+                        Map.of("title", "Happy", "genre", "Pop", "artist", "Pharrell Williams", "year", 2013)
+                ),
+
+                new Document(
+                        "A calm reflective song about self-discovery and emotional healing.",
+                        Map.of("title", "Let It Be", "genre", "Rock", "artist", "The Beatles", "year", 1970)
+                ),
+
+                new Document(
+                        "A romantic song about deep love and longing for someone special.",
+                        Map.of("title", "All of Me", "genre", "Pop", "artist", "John Legend", "year", 2013)
+                ),
+
+                new Document(
+                        "A sad emotional ballad about heartbreak and missing someone deeply.",
+                        Map.of("title", "Someone Like You", "genre", "Pop", "artist", "Adele", "year", 2011)
+                ),
+
+                new Document(
+                        "A motivational rock song about believing in yourself and achieving greatness.",
+                        Map.of("title", "Hall of Fame", "genre", "Rock", "artist", "The Script", "year", 2012)
+                ),
+
+                new Document(
+                        "A nostalgic song about youth, memories, and living life freely.",
+                        Map.of("title", "Summer of '69", "genre", "Rock", "artist", "Bryan Adams", "year", 1984)
+                ),
+
+                new Document(
+                        "A peaceful song about enjoying simple moments and escaping stress.",
+                        Map.of("title", "Island in the Sun", "genre", "Pop", "artist", "Weezer", "year", 2001)
+                ),
+
+                new Document(
+                        "A powerful song about rising above struggles and becoming stronger.",
+                        Map.of("title", "Stronger", "genre", "Pop", "artist", "Kelly Clarkson", "year", 2011)
+                )
         );
-        vectorStore.add(movies);
+
+        vectorStore.add(songs);
     }
 
     public List<Document> similaritySearch(String text) {
         return vectorStore.similaritySearch(SearchRequest.builder().
                 query(text).
                 build());
+    }
+
+    public List<Document> getSimilarSongsByFeelingAndGenre(String feeling, String genre) {
+        String filter = null;
+
+        if (genre != null && !genre.isBlank()) {
+            filter = "genre == '" + genre + "'";
+        }
+
+        SearchRequest request = SearchRequest.builder()
+                .query(feeling)
+                .topK(3)
+                .filterExpression(filter)
+                .build();
+
+        return vectorStore.similaritySearch(request);
     }
 
     public SarcasticPoet getJoke(String language, String title, String model) {

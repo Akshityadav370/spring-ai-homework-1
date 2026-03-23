@@ -10,3 +10,4 @@ logging:
   level:
     org.springframework.ai:
       chat.client: DEBUG
+      temp: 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
