@@ -34,9 +34,12 @@ public class RagService {
     @Value("classpath:policy.pdf")
     Resource policyPdf;
 
+    @Value("classpath:user_manual.pdf")
+    Resource userManualPdf;
+
     public void processPdf() {
         List<Character> punctuationMarks = Arrays.asList('.', '!', '?', ';', ':', '\n');
-        PagePdfDocumentReader pagePdfDocumentReader = new PagePdfDocumentReader(policyPdf);
+        PagePdfDocumentReader pagePdfDocumentReader = new PagePdfDocumentReader(userManualPdf);
         List<Document> documents = pagePdfDocumentReader.read();
 
         TokenTextSplitter tokenTextSplitter = new TokenTextSplitter(200, 50, 5, 10000,true, punctuationMarks);
