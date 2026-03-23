@@ -3,6 +3,7 @@ package com.spring_ai_homework_1.spring_ai_homework_1.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.prompt.PromptTemplate;
@@ -69,6 +70,7 @@ public class RagService {
                         """)
                 .user(prompt)
                 .advisors(
+                        new SafeGuardAdvisor(List.of("competitor")),
                         MessageChatMemoryAdvisor.builder(chatMemory)
                                 .conversationId(userId)
                                 .build()
