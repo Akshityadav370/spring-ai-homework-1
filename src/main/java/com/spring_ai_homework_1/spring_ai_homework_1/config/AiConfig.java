@@ -1,37 +1,62 @@
 package com.spring_ai_homework_1.spring_ai_homework_1.config;
 
-import jakarta.annotation.PostConstruct;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.client.RestClientCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpRequest;
+import org.springframework.http.client.BufferingClientHttpRequestFactory;
+import org.springframework.http.client.ClientHttpRequestExecution;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.http.client.ClientHttpResponse;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+
+import java.io.IOException;
 
 @Configuration
 public class AiConfig {
 
-//    @Value("${OPENAI_API_KEY}")@Value("${OPENAI_API_KEY}")
-    private String apiKey;
-
-    @PostConstruct
-    public void printKey() {
-        System.out.println("OPENAI KEY: " + apiKey);
+    @Bean
+    public ChatClient chatClient(ChatClient.Builder builder) {
+        return builder.build();
     }
-//    private String apiKey;
-//
-//    @PostConstruct
-//    public void printKey() {
-//        System.out.println("OPENAI KEY: " + apiKey);
-//    }
 
-//    @Bean("ollamaClient")
-//    public ChatClient ollamaClient(@Qualifier("ollamaChatModel") ChatModel model) {
-//        return ChatClient.builder(model).build();
-//    }
+    @Bean
+    public RestClientCustomizer stripExtraBodyCustomizer() {
+        return restClientBuilder -> restClientBuilder
+                .requestFactory(new BufferingClientHttpRequestFactory(new SimpleClientHttpRequestFactory()))
+                .requestInterceptor(new ClientHttpRequestInterceptor() {
+                    private final ObjectMapper mapper = new ObjectMapper();
 
-    @Bean("openAiClient")
-    public ChatClient openAiClient(@Qualifier("openAiChatModel") ChatModel model) {
-        return ChatClient.builder(model).build();
+                    @Override
+                    public ClientHttpResponse intercept(HttpRequest request, byte[] body,
+                                                        ClientHttpRequestExecution execution) throws IOException {
+                        try {
+                            ObjectNode json = (ObjectNode) mapper.readTree(body);
+                            boolean modified = false;
+
+                            if (json.has("extra_body")) {
+                                json.remove("extra_body");
+                                modified = true;
+                            }
+                            if (json.has("metadata")) {
+                                json.remove("metadata");
+                                modified = true;
+                            }
+
+                            if (modified) {
+                                body = mapper.writeValueAsBytes(json);
+                                request.getHeaders().set(HttpHeaders.CONTENT_LENGTH,
+                                        String.valueOf(body.length));
+                            }
+                        } catch (Exception ignored) {
+                            // not JSON — pass through unchanged
+                        }
+                        return execution.execute(request, body);
+                    }
+                });
     }
 }
